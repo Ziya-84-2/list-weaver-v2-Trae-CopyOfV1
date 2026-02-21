@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark utility app design system with teal accent */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 18% 13%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 18% 13%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 173 58% 39%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 16% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 14% 20%;
+    --muted-foreground: 215 16% 55%;
+
+    --accent: 173 58% 39%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 210 20% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 20% 10%;
+
+    --border: 220 14% 22%;
+    --input: 220 14% 22%;
+    --ring: 173 58% 39%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 220 18% 11%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 173 58% 39%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 220 16% 18%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 14% 22%;
+    --sidebar-ring: 173 58% 39%;
+
+    /* Custom utility variables */
+    --panel: 220 17% 12%;
+    --panel-hover: 220 16% 16%;
+    --glow: 173 58% 39%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+    --card: 220 18% 13%;
+    --card-foreground: 210 20% 95%;
+    --popover: 220 18% 13%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 173 58% 39%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 16% 18%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 220 14% 20%;
+    --muted-foreground: 215 16% 55%;
+    --accent: 173 58% 39%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 14% 22%;
+    --input: 220 14% 22%;
+    --ring: 173 58% 39%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50 transition-colors;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-lg;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px -5px hsl(var(--glow) / 0.3);
+  }
+
+  .mono-text {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .file-card {
+    @apply bg-secondary/50 border border-border/50 rounded-lg p-3 transition-all duration-200;
+  }
+
+  .file-card:hover {
+    @apply bg-secondary/80 border-border;
+  }
+
+  .file-card.selected {
+    @apply border-primary/50 bg-primary/10;
+  }
+
+  .merge-row {
+    @apply px-4 py-2 bg-secondary/30 rounded border border-border/30 text-sm;
+  }
+
+  .merge-row:last-child {
+    @apply border-primary/50 bg-primary/10;
+  }
+
+  .counter-display {
+    @apply mono-text text-2xl font-semibold tracking-wider;
+  }
+
+  .time-display {
+    @apply mono-text text-lg text-muted-foreground;
+  }
+
+  .drag-handle {
+    @apply cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground transition-colors;
+  }
+
+  .control-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .control-btn-primary {
+    @apply control-btn bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20;
+  }
+
+  .control-btn-secondary {
+    @apply control-btn bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border;
+  }
+
+  .control-btn-destructive {
+    @apply control-btn bg-destructive/10 text-destructive hover:bg-destructive/20 border border-destructive/30;
+  }
+
+  .input-field {
+    @apply bg-muted/50 border border-border/50 rounded-lg px-3 py-2 text-sm focus:border-primary/50 focus:ring-1 focus:ring-primary/30 outline-none transition-all;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-muted rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-primary to-accent transition-all duration-300 ease-out;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px -5px hsl(var(--glow) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px -3px hsl(var(--glow) / 0.5);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
